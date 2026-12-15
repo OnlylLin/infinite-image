@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春日茶会 · 全局生图实测</title>
+<style>
+:root{color-scheme:light;--ink:#142d45;--gold:#986335;--line:#d6d6c8}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 4rem;max-width:1340px;background:#f9f8f3;color:var(--ink);font:16px/1.7 "Microsoft YaHei",sans-serif}
+a{color:#1b5774;text-underline-offset:4px}header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;align-items:center}
+header{padding:23px 0 18px;border-bottom:1px solid var(--ink);letter-spacing:.16em;font-size:13px}
+strong,em,small{font-family:Georgia,serif}em{font-style:normal;font-size:13px;letter-spacing:.15em;color:var(--gold)}
+.hero{padding:38px 0;display:grid;align-items:center;grid-template-columns:1fr 1.7fr;gap:4%}
+h1,h2,h3{margin:0;font-family:"Songti SC","SimSun",serif;font-weight:600;line-height:1.35}h1{font-size:clamp(33px,4.4vw,67px);letter-spacing:.08em;margin:.2em 0 .4em}
+h2{font-size:29px}h3{font-size:19px}p{color:#485c67;margin:.5em 0 1em;font-size:15px}
+.hero p{max-width:25em;line-height:2}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.row{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0}figcaption{padding-top:15px}small{display:block;font-size:12px;color:var(--gold);letter-spacing:.08em;margin-top:4px}
+.picture{display:block;overflow:hidden;background:white}img{display:block;width:100%;object-fit:contain}.row img{aspect-ratio:1}
+.transparent .picture{background:repeating-conic-gradient(#dee5ea 0% 25%,#f2f5f5 0% 50%) 0 0/26px 26px}
+.anim img,.photo img{aspect-ratio:4/5}
+footer{border-top:1px solid var(--ink);font-size:13px;padding-top:18px}footer p{font-size:13px}
+.diff{position:relative;max-width:590px;background:white}.diff img{width:100%;display:block}
+#after{position:absolute;inset:0;clip-path:inset(0 0 0 53%)}
+#bar{position:absolute;top:0;bottom:0;left:53%;width:2px;background:#986335}
+input{width:100%;accent-color:var(--gold);cursor:ew-resize}
+.compare{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;margin-top:22px}
+@media(max-width:740px){body{padding:0 5vw 3em}.hero,.row,.compare{display:block}.hero{padding:24px 0}.row figure,.hero a,.diff{margin:20px 0}h2{font-size:24px}}
+</style></head><body>
+<header><strong>INFINITE IMAGE</strong><span>全局生图实测　/　2026.12.15</span></header>
+<div class="hero"><div><em>WATERCOLOR　 /　 01</em><h1>春日茶会</h1>
+<p>以青花瓷杯为主体，配上透明底的燕子，合成一张带中文标题的水彩海报。</p>
+<p>两张参考图分别控制器物和飞鸟。指定左侧留白、右侧放置主体，标题逐字核对。</p>
+<a href="11-poster.png" target="_blank">打开海报原图　↗</a></div>
+<a href="11-poster.png" target="_blank"><img src="11-poster.png" alt="两张参考图合成的春日茶会海报"></a></div>
+<section><em>01　 /　 REFERENCES</em><h2>从两张素材开始</h2><div class="row"><figure class=""><a class="picture" href="02-cup.png" target="_blank"><img src="02-cup.png" alt="青花瓷杯"></a>
+    <figcaption><h3>青花瓷杯</h3><small>PNG　1024 × 1024</small><p>用文字生成主体，明确杯身图案、茶汤颜色和银杏叶的位置。</p></figcaption></figure><figure class="transparent"><a class="picture" href="03-swallow.png" target="_blank"><img src="03-swallow.png" alt="透明底燕子"></a>
+    <figcaption><h3>透明底燕子</h3><small>PNG　1024 × 1024</small><p>单独生成飞鸟。方格只在图册中显示，PNG 自带透明通道。</p></figcaption></figure><figure class=""><a class="picture" href="04-overhead.png" target="_blank"><img src="04-overhead.png" alt="改为垂直俯视"></a>
+    <figcaption><h3>改为垂直俯视</h3><small>PNG　1024 × 1024</small><p>用茶杯图作为参考，把相机移到杯口正上方，让椭圆形杯口变成正圆。</p></figcaption></figure></div></section><section><em>02　 /　 LOCAL EDITS</em><h2>只改一处，保留其余像素</h2>
+<div class="compare"><div><div class="diff"><img src="02-cup.png" alt="原图"><img id="after" src="05-maple.png" alt="枫叶版"><span id="bar"></span></div>
+<input aria-label="移动原图与枫叶版的分界线" type="range" min="0" max="100" value="53" oninput="document.getElementById('after').style.clipPath='inset(0 0 0 '+this.value+'%)';document.getElementById('bar').style.left=this.value+'%'"></div>
+<div><h3>银杏叶换成枫叶</h3><p>拖动滑块，左侧显示原图，右侧显示修改结果。原图右下角的 464 × 335 像素矩形覆盖叶片和投影，矩形之外的像素逐一比对完全一致。</p>
+<a href="05-maple.png" target="_blank">打开枫叶版　↗</a></div></div>
+<div class="row"><figure class=""><a class="picture" href="15-jasmine.png" target="_blank"><img src="15-jasmine.png" alt="茶汤上加一朵花"></a>
+    <figcaption><h3>茶汤上加一朵花</h3><small>PNG　1024 × 1024</small><p>只开放茶汤表面的一块椭圆区域。<a href="tea-mask.png" target="_blank">查看灰度遮罩</a></p></figcaption></figure><figure class="photo"><a class="picture" href="18-photo.jpg" target="_blank"><img src="18-photo.jpg" alt="把插画转成摄影"></a>
+    <figcaption><h3>把插画转成摄影</h3><small>JPEG　896 × 1120</small><p>保留瓷杯、白花和银杏叶的组合，换成窗边逆光与深色木桌。</p></figcaption></figure><figure class="transparent photo"><a class="picture" href="19-cutout.webp" target="_blank"><img src="19-cutout.webp" alt="提取商品主体"></a>
+    <figcaption><h3>提取商品主体</h3><small>WEBP　896 × 1120</small><p>保留瓷杯、茶汤和小花，移除木桌与银杏叶。透明背景方便叠放到其他版面。</p></figcaption></figure></div></section><section><em>03　 /　 EXTENSION</em><h2>向两侧延展画面</h2><p>原图左侧增加 640 像素，右侧增加 128 像素。原始画面逐像素保留。限制新增花枝的大小和位置后，花朵完整落在左侧区域内。</p><figure class=""><a class="picture" href="17-expand-final.png" target="_blank"><img src="17-expand-final.png" alt="茶花与青瓷"></a>
+    <figcaption><h3>茶花与青瓷</h3><small>PNG　1792 × 1024</small><p>对比<a href="10-expand.png" target="_blank">第一次扩图</a>，第一版的花枝跨过接缝，被锁定的原图截断。</p></figcaption></figure></section><section><em>04　 /　 VARIANTS & MOTION</em><h2>同题变体与循环动图</h2><div class="row"><figure class="photo"><a class="picture" href="13-variant-01.png" target="_blank"><img src="13-variant-01.png" alt="山茶花 · 其一"></a>
+    <figcaption><h3>山茶花 · 其一</h3><small>PNG　768 × 1024</small><p>同一次请求生成两张水彩植物图鉴，保留纸张底色和笔触。</p></figcaption></figure><figure class="photo"><a class="picture" href="13-variant-02.png" target="_blank"><img src="13-variant-02.png" alt="山茶花 · 其二"></a>
+    <figcaption><h3>山茶花 · 其二</h3><small>PNG　768 × 1024</small><p>第二个版本改变了花朵朝向、花蕾数量和枝叶疏密。</p></figcaption></figure><figure class="anim"><a class="picture" href="16-flight-150ms.gif" target="_blank"><img src="16-flight-150ms.gif" alt="蓝燕振翅"></a>
+    <figcaption><h3>蓝燕振翅</h3><small>GIF　384 × 512</small><p>基于透明燕子生成 8 帧 GIF。每帧从 120 毫秒校正到 150 毫秒，各帧像素保持不变。<a href="16-bird.gif" target="_blank">查看接口原速版</a></p></figcaption></figure></div></section><footer><div>INFINITE IMAGE　 /　 GPT IMAGE 2.6 SUNBURST</div>
+<p>按申请张数计，含失败尝试共 19 个名额，保存 13 份有效结果。测试均使用 low 画质。</p></footer>
+</body></html>

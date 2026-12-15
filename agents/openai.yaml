@@ -1,0 +1,6 @@
+interface:
+  display_name: "全局生图 · Infinite Image"
+  short_description: "通过已有生图接口生成图片、按多张参考图改图、局部重绘和批量出图"
+  default_prompt: "用 $infinite-image 生成一张 16:9 的水彩山景封面，左侧留出标题空间。"
+policy:
+  allow_implicit_invocation: true
